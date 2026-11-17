@@ -90,6 +90,8 @@ const SUPABASE_URL = "https://qnpcrhapvyynwvuljxze.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Ce1Ig7Z_Jdl0NkdqCv3Cog_vNAo606S";
 const LOGO = "https://qnpcrhapvyynwvuljxze.supabase.co/storage/v1/object/public/gestion/branding/logo-stock.png";
 const PAGE = 60;
+// Links a las páginas de servicio de la web principal (ayudan a que Google relacione catálogo y web)
+const SERVICIOS = [["Sonido","alquiler-de-sonido"],["Iluminación","alquiler-de-iluminacion"],["Pantallas LED","alquiler-de-pantallas-led"],["Generadores","alquiler-de-generadores-para-eventos"],["Tarimas y escenarios","alquiler-de-tarimas-y-escenarios"]];
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{persistSession:false} });
 const money = n => n==null||n===""||isNaN(n) ? "—" : "$"+Number(n).toLocaleString("es-AR",{maximumFractionDigits:0});
 const hoy = () => new Date().toISOString().slice(0,10);
@@ -191,7 +193,7 @@ function App(){
     <div className="app">
       <div className="topbar">
         <div className="brand" style={{alignItems:"center"}}>
-          <img src={LOGO} alt="Tabia'S Sound" style={{height:34,width:"auto",display:"block"}} onError={e=>{e.target.style.display="none"}}/>
+          <a href="https://tabiasound.com.ar/" title="Ir a tabiasound.com.ar"><img src={LOGO} alt="Tabia'S Sound" style={{height:34,width:"auto",display:"block"}} onError={e=>{e.target.style.display="none"}}/></a>
           <b style={{fontSize:24,letterSpacing:"-.01em"}}>Alquileres</b>
         </div>
         <input className="search" placeholder="Buscar equipo por nombre o código…" value={q} onChange={e=>setQ(e.target.value)}/>
@@ -217,6 +219,10 @@ function App(){
             <button key={a.id} className={"areabtn"+(area===a.id?" sel":"")} onClick={()=>setArea(a.id)}>
               <span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{a.nombre}</span>
             </button>
+          ))}
+          <h3 style={{marginTop:28}}>Servicio con técnicos</h3>
+          {SERVICIOS.map(([n,u])=>(
+            <a key={u} className="areabtn" style={{textDecoration:"none"}} href={"https://tabiasound.com.ar/"+u+"/"}>{n} →</a>
           ))}
         </aside>
 
