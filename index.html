@@ -510,8 +510,8 @@ function App(){
       return n;
     }));   // optimista
     const {data:_upd,error}=await sb.from("stock_productos").update(patch).eq("id",id).select("id");
-    if(error){ say("No se pudo guardar: "+error.message,"bad"); loadRows(); }
-    else if(!_upd||!_upd.length){ say("No se guardó: no tenés permiso para modificar este producto","bad"); loadRows(); }
+    if(error){ say("No se pudo guardar: "+error.message,"bad"); loadRows(); return false; }
+    else if(!_upd||!_upd.length){ say("No se guardó: no tenés permiso para modificar este producto","bad"); loadRows(); return false; }
     else { say("Guardado","good"); loadStats();
       if(Object.prototype.hasOwnProperty.call(patch,"subcategoria") && patch.subcategoria){
         var _r=rows.find(function(x){return x.id===id;}); var _ar=_r&&_r.area, _v=patch.subcategoria;
@@ -540,9 +540,9 @@ function App(){
     const {error}=await sb.storage.from(BUCKET).upload(path,file,{upsert:true,contentType:file.type});
     if(error){ say("No se pudo subir la foto.","bad"); setUploading(null); return; }
     const {data}=sb.storage.from(BUCKET).getPublicUrl(path);
-    await save(p.id,{imagen_url:data.publicUrl});
+    const _ok=await save(p.id,{imagen_url:data.publicUrl});
     setUploading(null);
-    say("Foto cargada","good");
+    if(_ok!==false) say("Foto cargada","good");
   };
 
   if(!sess) return <Login onIn={()=>{}}/>;
