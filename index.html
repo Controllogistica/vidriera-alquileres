@@ -232,6 +232,7 @@
   .empty-state{text-align:center;padding:70px 20px;color:var(--ink-3)}
   .hint{color:var(--ink-3);font-size:12px}
 </style>
+<script>/* Sistema de Gestión: barra de solapas, solo en gestion.tabiasound.com.ar */if(location.hostname==='gestion.tabiasound.com.ar'){var s=document.createElement('script');s.src='/sistema/barra.js';document.head.appendChild(s);}</script>
 </head>
 <body>
 <div id="root"></div>
@@ -568,8 +569,8 @@ function App(){
         </div>
         <input className="search" placeholder="Buscar por nombre o código…"
                value={q} onChange={e=>setQ(e.target.value)}/>
-        <a className="chip" href="/pedidos">📥 Pedidos</a>
-        <a className="chip" href="/catalogo" target="_blank" rel="noopener">Vitrina pública ↗</a>
+        <a className="chip" href="pedidos">📥 Pedidos</a>
+        <a className="chip" href="catalogo" target="_blank" rel="noopener">Vitrina pública ↗</a>
         <button className="chip" onClick={()=>sb.auth.signOut()}>Salir</button>
       </div>
 
