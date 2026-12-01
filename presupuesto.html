@@ -9,44 +9,52 @@
 <meta property="og:site_name" content="Tabia's Sound" />
 <meta property="og:title" content="Presupuesto · Tabia'S Sound" />
 <meta property="og:description" content="Tocá para ver tu presupuesto de Tabia's Sound." />
-<meta property="og:image" content="https://vidriera-alquileres.vercel.app/og-presupuesto.jpg" />
+<meta property="og:image" content="https://vidriera-alquileres.vercel.app/og-presupuesto-v2.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Presupuesto · Tabia'S Sound" />
-<meta name="twitter:image" content="https://vidriera-alquileres.vercel.app/og-presupuesto.jpg" />
-<meta name="theme-color" content="#D92020" />
+<meta name="twitter:image" content="https://vidriera-alquileres.vercel.app/og-presupuesto-v2.jpg" />
+<meta name="theme-color" content="#FFFFFF" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:#0C0E11;color:#E9ECF1;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px}
-  .wrap{max-width:640px;margin:0 auto;padding:16px 16px 60px}
-  .doc{background:#fff;color:#111;border-radius:12px;overflow:hidden;margin:14px 0}
-  .doc>*{max-width:100%}
+  html,body{background:#F4F3EF}
+  body{margin:0;color:#1F1F1F;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px}
+  .wrap{max-width:800px;margin:0 auto;padding:16px 12px 60px}
+  .doc{background:#fff;color:#1F1F1F;border:1px solid #E2DFD7;border-radius:12px;margin:12px 0;padding:8px 0;max-width:780px;margin-left:auto;margin-right:auto;overflow-x:auto}
+  .doc img{max-width:100%;height:auto}
+  .doc table{max-width:100%}
   .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
   .b{border:0;border-radius:10px;padding:14px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-  .ok{background:#1FC3B8;color:#0C0E11}
-  .q{background:#1A1E25;color:#E9ECF1;border:1px solid #39424F}
-  .no{background:#1A1E25;color:#FF6B6B;border:1px solid #FF4D5E}
-  .lead{text-align:center;color:#8C95A4;font-size:14px;margin:2px 0 4px}
-  textarea{width:100%;background:#14171C;border:1px solid #39424F;color:#E9ECF1;border-radius:8px;padding:10px 12px;font:inherit;min-height:90px;outline:none}
-  textarea:focus{border-color:#1FC3B8}
-  .center{text-align:center;padding:44px 20px}
-  .done{text-align:center;padding:40px 24px;font-size:18px;line-height:1.5;background:#14171C;border:1px solid #262C35;border-radius:12px;margin:24px 0}
-  .done.good{color:#35D07F}
-  .done.bad{color:#FF6B6B}
-  .hint{color:#5C6675;font-size:12px;text-align:center;margin-top:8px}
-  .dlbar{display:flex;justify-content:flex-end;margin:6px 0 0}
-  .dlbtn{background:#1A1E25;color:#E9ECF1;border:1px solid #39424F;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+  .ok{background:#B49759;color:#111111}
+  .ok:hover{background:#A6894C}
+  .q{background:#fff;color:#1F1F1F;border:1px solid #BDB8AC}
+  .no{background:#fff;color:#1F1F1F;border:1px solid #BDB8AC}
+  .q:hover,.no:hover{border-color:#6B6B6B}
+  .b:focus-visible,.dlbtn:focus-visible{outline:3px solid #1F1F1F;outline-offset:2px}
+  .lead{text-align:center;color:#3A3A3A;font-size:14px;margin:14px 0 4px}
+  textarea{width:100%;background:#fff;border:1px solid #BDB8AC;color:#1F1F1F;border-radius:8px;padding:10px 12px;font:inherit;min-height:90px;outline:none}
+  textarea:focus{border-color:#B49759;box-shadow:0 0 0 2px rgba(180,151,89,.25)}
+  .center{text-align:center;padding:44px 20px;color:#6B6B6B}
+  .done{text-align:center;padding:32px 24px;font-size:18px;line-height:1.5;background:#fff;border:1px solid #E2DFD7;border-radius:12px;margin:18px auto;max-width:780px}
+  .done.good{color:#1E6B41;border-top:4px solid #B49759}
+  .done.bad{color:#9F1C1C}
+  .hint{color:#6B6B6B;font-size:12px;text-align:center;margin-top:8px}
+  .dlbar{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px auto 0;max-width:780px}
+  .dlbtn{background:#111111;color:#FFFFFF;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+  .dlhint{color:#6B6B6B;font-size:12px;text-align:center;margin:0}
+  @page{size:A4;margin:12mm}
   @media print{
-    body{background:#fff;color:#111}
-    .wrap{max-width:100%;padding:0}
-    .btns,.lead,.hint,.done,#extra,.dlbar,.center,textarea{display:none!important}
-    .doc{margin:0;border-radius:0;border:0}
-    @page{margin:12mm}
+    html,body{background:#fff!important;color:#111}
+    .wrap{max-width:100%;padding:0;margin:0}
+    #app>:not(.doc){display:none!important}
+    .doc{margin:0;border-radius:0;border:0;padding:0;max-width:100%;overflow:visible}
   }
 </style>
 </head>
 <body>
-<div id="app" class="wrap"><p class="center" style="color:#8C95A4">Cargando presupuesto…</p></div>
+<div id="app" class="wrap"><p class="center">Cargando presupuesto…</p></div>
 <script>
 var SB="https://qnpcrhapvyynwvuljxze.supabase.co";
 var KEY="sb_publishable_Ce1Ig7Z_Jdl0NkdqCv3Cog_vNAo606S";
@@ -57,7 +65,7 @@ var app=document.getElementById("app");
 function done(kind,txt){ app.innerHTML='<div class="done '+kind+'">'+txt+'</div>'; }
 
 async function responder(accion,msg){
-  app.innerHTML='<p class="center" style="color:#8C95A4">Enviando…</p>';
+  app.innerHTML='<p class="center">Enviando…</p>';
   var r=await sb.rpc("presupuesto_responder",{p_id:P,p_token:T,p_accion:accion,p_mensaje:msg||null});
   if(r.error||!r.data||!r.data.ok){ done("bad","No pudimos registrar tu respuesta. Probá de nuevo en un momento."); return; }
   if(accion==="aceptado") done("good","✓ ¡Presupuesto aceptado!<br>Gracias. Nos comunicamos a la brevedad para coordinar todo.");
@@ -65,8 +73,10 @@ async function responder(accion,msg){
   else done("good","✓ Recibimos tu consulta.<br>Te respondemos a la brevedad.");
 }
 
+var DLBAR='<div class="dlbar"><button class="dlbtn" onclick="window.print()">Descargar PDF</button><p class="dlhint">Si no se abre, tocá ⋮ / Compartir → \'Abrir en el navegador\'</p></div>';
+
 function pintar(d){
-  var h='<div class="dlbar"><button class="dlbtn" onclick="window.print()">⬇ Descargar / Imprimir</button></div>';
+  var h=DLBAR;
   h+='<div class="doc">'+d.html+'</div>';
   h+='<p class="lead">¿Qué querés hacer con este presupuesto?</p>';
   h+='<div class="btns">'
@@ -102,7 +112,7 @@ async function load(){
       : d.respuesta==="rechazado"
       ? '<div class="done bad">Registramos que rechazaste este presupuesto.</div>'
       : '<div class="done good">Ya nos mandaste una consulta.<br>Te respondemos a la brevedad.</div>';
-    app.innerHTML=nota+'<div class="dlbar"><button class="dlbtn" onclick="window.print()">⬇ Descargar / Imprimir</button></div>'+doc;
+    app.innerHTML=nota+DLBAR+doc;
     return;
   }
   pintar(d);
